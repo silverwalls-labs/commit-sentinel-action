@@ -67,8 +67,9 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: ./
         with:
-          version: '0.6.0'
+          version: '0.7.1'
           base: origin/${{ github.event.pull_request.base.ref }}
+          config: .github/commit-sentinel.config.json
 
       # base: HEAD~1 validates the pushed tip; when the tip is a merge commit
       # it is skipped by --no-merges instead of failing the format rule.
@@ -76,5 +77,6 @@ jobs:
         if: github.event_name == 'push'
         uses: ./
         with:
-          version: '0.6.0'
+          version: '0.7.1'
           base: HEAD~1
+          config: .github/commit-sentinel.config.json
