@@ -75,7 +75,7 @@ steps:
     with:
       base: origin/${{ github.event.pull_request.base.ref }}
       sarif-file: commit-sentinel.sarif
-  - uses: github/codeql-action/upload-sarif@v3
+  - uses: github/codeql-action/upload-sarif@v4
     if: steps.sentinel.outputs.sarif-path != ''
     with:
       sarif_file: ${{ steps.sentinel.outputs.sarif-path }}
