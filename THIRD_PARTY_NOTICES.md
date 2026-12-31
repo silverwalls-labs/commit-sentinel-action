@@ -155,7 +155,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ---
 
-## undici v6.28.1
+## undici v6.29.2
 
 **License:** MIT
 

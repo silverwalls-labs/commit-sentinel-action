@@ -29,11 +29,11 @@
     "@actions/exec": "^3.0.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.1",
-    "esbuild": "^0.28.1",
-    "oxlint": "^1.72.0",
-    "tsx": "^4.22.5",
-    "typescript": "^6.0.3"
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.100.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

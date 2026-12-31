@@ -18,9 +18,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '26'
           cache: 'npm'
 
       - name: Install dependencies
@@ -56,10 +56,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # The CLI runs via npx on the PATH node, so it needs Node 24 there too.
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      # The CLI runs via npx on the PATH node, so it needs Node >= 24 there too.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '26'
 
       # Range mode excludes merge commits (git rev-list --no-merges), so the
       # synthetic pull_request merge commit never trips the format rule.
@@ -67,7 +67,7 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: ./
         with:
-          version: '0.3.0'
+          version: '0.6.0'
           base: origin/${{ github.event.pull_request.base.ref }}
 
       # base: HEAD~1 validates the pushed tip; when the tip is a merge commit
@@ -76,5 +76,5 @@ jobs:
         if: github.event_name == 'push'
         uses: ./
         with:
-          version: '0.3.0'
+          version: '0.6.0'
           base: HEAD~1
