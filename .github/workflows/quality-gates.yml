@@ -72,13 +72,11 @@ jobs:
           config: .github/commit-sentinel.config.json
 
       # base: HEAD~1 validates the pushed tip; when the tip is a merge commit
-      # it is skipped by --no-merges instead of failing the format rule. The
-      # tip is usually a squash commit written by GitHub, which may not meet the
-      # hardened preset, so it is checked with the conventional one.
+      # it is skipped by --no-merges instead of failing the format rule.
       - name: Validate the pushed commit with this action
         if: github.event_name == 'push'
         uses: ./
         with:
           version: '0.7.1'
           base: HEAD~1
-          config: .github/commit-sentinel.push.config.json
+          config: .github/commit-sentinel.config.json
