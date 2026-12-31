@@ -67,7 +67,7 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: ./
         with:
-          version: '0.7.1'
+          version: '0.7.2'
           base: origin/${{ github.event.pull_request.base.ref }}
           config: .github/commit-sentinel.config.json
 
@@ -77,6 +77,6 @@ jobs:
         if: github.event_name == 'push'
         uses: ./
         with:
-          version: '0.7.1'
+          version: '0.7.2'
           base: HEAD~1
           config: .github/commit-sentinel.config.json
